@@ -1,0 +1,398 @@
+/* ------------------------------
+   ESTILO APPLE GRIS OXFORD PROFESIONAL
+--------------------------------- */
+
+:root {
+  --oxford: #1C1C1E;
+  --oxford-dark: #141415;
+  --text-main: #F5F5F7;
+  /* CAMBIO: Este es el gris claro "tirando a blanco" que pediste */
+  --text-muted: #C7C7CC; 
+  --accent: #0071E3;
+}
+
+/* BODY */
+body {
+  background-color: var(--oxford);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* NUEVO: Estas 3 líneas solucionan el problema del footer (Punto 2) */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* NUEVO: Esta regla complementa al body para empujar el footer */
+main {
+  flex-grow: 1;
+}
+
+/* NUEVO: Esta regla aplica tu color --text-muted a las clases de Bootstrap (Punto 1) */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* NAVBAR */
+.nav-blur {
+  background: rgba(28,28,30,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #2C2C2E;
+}
+
+/* HERO - CARRUSEL PRINCIPAL */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.carousel-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.45);
+  transform: scale(1.1);
+}
+
+.carousel-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--text-main);
+  text-align: center;
+}
+
+.game-image {
+  width: 80%;
+  max-width: 800px;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(-1) opacity(0.1);
+}
+
+/* SECCIONES */
+.seccion-oscura {
+  background-color: var(--oxford-dark);
+}
+
+.cta {
+  background: linear-gradient(180deg, var(--oxford), var(--oxford-dark));
+}
+
+/* BOTONES */
+.btn-primary {
+  background-color: var(--accent);
+  border: none;
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #0A84FF;
+  transform: translateY(-2px);
+}
+
+.btn-outline-light {
+  border-radius: 30px;
+  border-width: 2px;
+  font-weight: 600;
+}
+
+/* TARJETAS */
+.card {
+  background-color: #2C2C2E;
+  border: 1px solid #3A3A3C;
+  border-radius: 18px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.card-title {
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* ===============================================
+  CORRECCIÓN DE COLOR DE TEXTO (Punto 1)
+  ===============================================
+  Ya no se necesita la regla específica de .card p, 
+  porque la variable --text-muted se aplica a todo.
+  Pero la dejamos por si acaso.
+*/
+.card p,
+.card-text {
+  color: var(--text-muted);
+}
+
+/* FOOTER */
+.footer-oscuro {
+  background-color: var(--oxford-dark);
+  border-top: 1px solid #2C2C2E;
+  color: var(--text-muted);
+}
+
+/* TEXTO GRADIENTE */
+.text-gradient {
+  background: linear-gradient(90deg, #FFFFFF, #BEBEBE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* RESPONSIVE (Código del carrusel original) */
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+  .game-image {
+    width: 95%;
+  }
+  .carousel-content h1 {
+    font-size: 1.8rem;
+  }
+  .carousel-content p {
+    font-size: 1rem;
+  }
+}
+
+/* CÓDIGO PARA CENTRAR EL CARRUSEL (HERO) */
+.hero .carousel,
+.hero .carousel-inner,
+.hero .carousel-item {
+  height: 100%;
+}
+.hero .carousel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero .carousel-content {
+  padding-top: 60px; 
+}
+@media (max-width: 768px) {
+  .hero .carousel-item {
+    height: auto;
+    display: block;
+  }
+  .hero .carousel-content {
+    padding-top: 0;
+  }
+}
+
+/* ===============================================
+  ESTILOS PARA EL FORMULARIO CTA
+  ===============================================
+*/
+.cta .form-control {
+  background-color: #2C2C2E; /* Mismo color que las tarjetas */
+  border: 1px solid #3A3A3C;
+  color: var(--text-main);
+  border-radius: 30px; /* Para que sea 'rounded-pill' */
+  padding: 12px 20px;
+  font-weight: 500;
+}
+.cta .form-control::placeholder {
+  color: var(--text-muted);
+}
+.cta .form-control:focus {
+  background-color: #2C2C2E;
+  color: var(--text-main);
+  border-color: var(--accent); /* Borde azul al seleccionar */
+  box-shadow: 0 0 0 0.25rem rgba(0, 113, 227, 0.25);
+}
+
+main {
+  flex-grow: 1;
+  /* Agregamos la animación */
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px); /* Sutil efecto de subida */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================================
+   ESTILOS PARA EL CARRITO (OFFCANVAS)
+   =============================================== */
+
+/* Estilo para el Offcanvas (panel lateral) */
+.offcanvas {
+  background-color: var(--oxford-dark); /* Fondo oscuro */
+  color: var(--text-main);
+  border-left: 1px solid #3A3A3C;
+}
+
+.offcanvas-header {
+  border-bottom: 1px solid #3A3A3C;
+}
+
+.offcanvas-footer {
+  background-color: var(--oxford); /* Un poco más claro que el body */
+  border-top: 1px solid #3A3A3C;
+}
+
+/* Estilo para los items en el carrito */
+.cart-item h6 {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Botón de eliminar (ícono de basura) */
+.btn-remove-from-cart {
+  border-radius: 50%; /* Círculo perfecto */
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  line-height: 0; /* Centra el ícono */
+  
+  /* Asegura que los íconos dentro del botón no se vean afectados */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Badge del carrito en la navbar */
+#cart-count {
+  font-size: 0.7em;
+  padding: 0.3em 0.5em;
+  vertical-align: top; /* Lo alinea con la parte de arriba del ícono */
+  margin-left: -5px; /* Lo acerca al ícono */
+}
+
+/* ===============================================
+   ESTILOS PARA LA WISHLIST (OFFCANVAS)
+   =============================================== */
+
+/* El panel .offcanvas ya está estilado por las reglas del carrito */
+
+/* Badge de la wishlist en la navbar */
+#wishlist-count {
+  font-size: 0.7em;
+  padding: 0.3em 0.5em;
+  vertical-align: top;
+  margin-left: -5px;
+}
+
+/* Contenedor de botones en el item de la wishlist */
+.wishlist-item-actions .btn {
+  border-radius: 50%; /* Círculo perfecto */
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  line-height: 0;
+  
+  /* Centrar ícono */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===============================================
+   ESTILOS PARA EL MODAL DE LOGIN
+   =============================================== */
+
+/* Estilos para los inputs y labels en el tema oscuro */
+#loginModal .form-label {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+#loginModal .form-control {
+  background-color: #2C2C2E; /* Mismo color que las tarjetas */
+  border: 1px solid #3A3A3C;
+  color: var(--text-main);
+  border-radius: 12px; /* Menos redondeado que los botones pill */
+  padding: 12px 20px;
+  font-weight: 500;
+}
+
+#loginModal .form-control::placeholder {
+  color: var(--text-muted);
+}
+
+#loginModal .form-control:focus {
+  background-color: #2C2C2E;
+  color: var(--text-main);
+  border-color: var(--accent); /* Borde azul al seleccionar */
+  box-shadow: 0 0 0 0.25rem rgba(0, 113, 227, 0.25);
+}
+
+#user-greeting {
+  display: none;
+}
+
+/* ===============================================
+   ESTILOS PARA FILTROS DE CATEGORÍA
+   =============================================== */
+.btn-filter {
+  background-color: #2C2C2E; /* Color tarjeta */
+  border: 1px solid #3A3A3C;
+  color: var(--text-muted);
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  margin: 4px;
+}
+
+.btn-filter:hover {
+  background-color: #3A3A3C;
+  color: var(--text-main);
+  border-color: #555;
+}
+
+/* Estilo del botón activo (el que está seleccionado) */
+.btn-filter.active {
+  background-color: var(--accent);
+  color: var(--text-main);
+  border-color: var(--accent);
+}
+
+/* ===============================================
+   ESTILOS PARA PESTAÑAS (TABS) DEL MODAL
+   =============================================== */
+
+/* Aseguramos que los estilos solo apliquen dentro del modal-body */
+.modal-body .nav-tabs {
+  border-bottom: 1px solid #3A3A3C; /* Borde gris oscuro */
+}
+
+.modal-body .nav-link {
+  color: var(--text-muted); /* Color de texto apagado */
+  background: none;
+  border: none; /* Quitamos bordes feos */
+}
+
+.modal-body .nav-link:hover {
+  color: var(--text-main); /* Texto blanco al pasar el mouse */
+}
+
+/* Estilo de la pestaña activa (seleccionada) */
+.modal-body .nav-link.active {
+  color: var(--accent); /* Color azul primario */
+  background-color: transparent; /* Fondo transparente */
+  border-bottom: 2px solid var(--accent); /* Línea azul inferior */
+  font-weight: 600;
+}

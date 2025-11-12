@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juegos - Nebula Games</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top nav-blur">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-gradient" href="index.html">
+        <img src="img/logo_solo_nebula.png" alt="Nebula Games Logo" style="width: 30px; height: 30px; margin-top: -4px;" class="d-inline-block align-middle">
+        Nebula Games
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+          <li class="nav-item"><a href="acerca.html" class="nav-link">Acerca de</a></li>
+          <li class="nav-item"><a href="servicios.html" class="nav-link active">Juegos</a></li>
+          <li class="nav-item"><a href="contacto.html" class="nav-link">Contacto</a></li>
+        </ul>
+        <div class="d-flex align-items-center ms-lg-3">
+          
+          <button class="btn btn-primary rounded-pill" id="login-button" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <i class="bi bi-person-fill me-1"></i> Iniciar Sesión
+          </button>
+          
+          <div id="user-greeting" class="d-flex align-items-center">
+            <span class="navbar-text text-gradient me-2 fw-bold" id="username-display"></span>
+            <button class="btn btn-outline-danger btn-sm rounded-pill" id="logout-button">Salir</button>
+          </div>
+
+        </div>
+        <button class="btn btn-outline-primary ms-lg-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+          <i class="bi bi-cart-fill me-1"></i>
+          <span class="badge text-bg-danger" id="cart-count">0</span>
+        </button>
+        <button class="btn btn-outline-light ms-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" aria-controls="wishlistOffcanvas">
+          <i class="bi bi-heart-fill me-1"></i>
+          <span class="badge text-bg-primary" id="wishlist-count">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5 mt-5">
+    <div class="py-4">
+
+      <h1 class="text-gradient mb-4 text-center">Catálogo de Juegos</h1>
+
+      <div class="row mb-5 justify-content-center">
+        <div class="col-md-8">
+          <form class="d-flex" role="search" action="#" id="searchForm">
+            <input class="form-control me-2" type="search" placeholder="Buscar en la galaxia (ej: Elden Ring...)" aria-label="Buscar" id="searchInput">
+            <button class="btn btn-primary rounded-pill px-4" type="submit">Buscar</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="filter-buttons" class="row mb-4 justify-content-center">
+        <div class="col-auto">
+          <button class="btn btn-filter active" data-filter="todos">Todos</button>
+          <button class="btn btn-filter" data-filter="rpg">RPG</button>
+          <button class="btn btn-filter" data-filter="accion">Acción</button>
+          <button class="btn btn-filter" data-filter="shooter">Shooter</button>
+          <button class="btn btn-filter" data-filter="indie">Indie</button>
+          <button class="btn btn-filter" data-filter="fantasia">Fantasía</button>
+
+          <button class="btn btn-filter" data-filter="terror">Terror</button>
+          <button class="btn btn-filter" data-filter="carreras">Carreras</button>
+          <button class="btn btn-filter" data-filter="simulacion">Simulación</button>
+          <button class="btn btn-filter" data-filter="ciencia-ficcion">Ciencia-Ficción</button>
+
+        </div>
+      </div>
+      <h2 class="text-gradient mb-4">Destacados</h2>
+      <div class="row g-4 mb-5">
+
+        <div class="col-md-4 game-card-column" data-game-category="carreras indie">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/233610/header.jpg" class="card-img-top" alt="Distance">
+            <div class="card-body">
+              <h5 class="card-title">Distance</h5>
+              <p class="card-text">Carreras futuristas con toques de parkour y plataformas; velocidad, saltos y conducción anti-gravedad.</p>
+              <a href="#" class="btn btn-outline-light" 
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="distance" data-game-price="24.99" data-game-title="Distance"
+                data-game-description="Carreras futuristas y survival-racing con niveles diseñados y modo multijugador."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/233610/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="rpg fantasia">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/435150/header.jpg" class="card-img-top" alt="Divinity: Original Sin 2">
+            <div class="card-body">
+              <h5 class="card-title">Divinity: Original Sin 2</h5>
+              <p class="card-text">RPG de fantasía épica con narrativa profunda, combate táctico por turnos y gran libertad de elección.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="divinity-os2" data-game-price="44.99" data-game-title="Divinity: Original Sin 2"
+                data-game-description="RPG táctico y narrativo con cooperativo, creación de personajes y decisiones con consecuencias."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/435150/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="rpg accion shooter">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1282100/header.jpg" class="card-img-top" alt="REMNANT II">
+            <div class="card-body">
+              <h5 class="card-title">REMNANT II</h5>
+              <p class="card-text">RPG de acción cooperativo con mecánicas shooter, jefes épicos y mundos generados; ideal si buscas acción+RPG.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="remnant-ii" data-game-price="29.99" data-game-title="REMNANT II"
+                data-game-description="RPG de acción y shooter con enfoque en cooperación, builds y combates intensos contra jefes."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1282100/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="text-gradient mb-4">Ofertas de la Semana</h2>
+      <div class="row g-4 mb-5">
+
+        <div class="col-md-4 game-card-column" data-game-category="rpg fantasia soulslike">
+          <div class="card h-100" id="cyberpunk">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" class="card-img-top" alt="Cyberpunk 2077">
+            <div class="card-body">
+              <h5 class="card-title">Cyberpunk 2077</h5>
+              <p class="card-text">Sumérgete en Night City, una metrópolis obsesionada con el poder y la modificación corporal.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="cyberpunk-2077" data-game-price="59.99" data-game-title="Cyberpunk 2077"
+                data-game-description="Sumérgete en Night City, una metrópolis obsesionada con el poder, el glamour y la modificación corporal."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg">Ver Oferta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="accion shooter cooperativo">
+          <div class="card h-100" id="eldenring">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" class="card-img-top" alt="Elden Ring">
+            <div class="card-body">
+              <h5 class="card-title">Elden Ring</h5>
+              <p class="card-text">Explora las Tierras Intermedias en una experiencia épica de mundo abierto.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="elden-ring" data-game-price="39.99" data-game-title="Elden Ring"
+                data-game-description="Explora las Tierras Intermedias en una experiencia épica de mundo abierto. Conviértete en el Señor del Círculo."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg">Ver Oferta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="rpg fantasia clasico">
+          <div class="card h-100" id="baldursgate">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg" class="card-img-top" alt="Baldur's Gate 3">
+            <div class="card-body">
+              <h5 class="card-title">Baldur’s Gate 3</h5>
+              <p class="card-text">El renacimiento de la saga clásica. Toma decisiones y forja tu destino.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="baldurs-gate-3" data-game-price="54.99" data-game-title="Baldur’s Gate 3"
+                data-game-description="El renacimiento de la saga clásica. Toma decisiones, crea tu historia y forja tu destino en los Reinos Olvidados."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg">Ver Oferta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="rpg ciencia-ficcion exploracion">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1716740/header.jpg" class="card-img-top" alt="Starfield">
+            <div class="card-body">
+              <h5 class="card-title">Starfield</h5>
+              <p class="card-text">El primer universo nuevo en 25 años de Bethesda Game Studios. Un RPG en las estrellas.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="starfield" data-game-price="64.99" data-game-title="Starfield"
+                data-game-description="El primer universo nuevo en 25 años de Bethesda Game Studios. Un RPG en las estrellas donde puedes crear cualquier personaje."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1716740/header.jpg">Ver Oferta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="terror psicologico aventura">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/108710/header.jpg" class="card-img-top" alt="Alan Wake">
+            <div class="card-body">
+              <h5 class="card-title">Alan Wake</h5>
+              <p class="card-text">Un thriller de terror psicológico donde un escritor busca a su esposa desaparecida en un oscuro pueblo lleno de misterios.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="alan-wake" data-game-price="29.99" data-game-title="Alan Wake"
+                data-game-description="Vive una experiencia de terror psicológico y misterio. Acompaña a Alan Wake en su búsqueda por la verdad en un inquietante pueblo donde la oscuridad cobra vida."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/108710/header.jpg">Ver Oferta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="accion shooter cooperativo ciencia-ficcion">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg" class="card-img-top" alt="Helldivers 2">
+            <div class="card-body">
+              <h5 class="card-title">Helldivers 2</h5>
+              <p class="card-text">Únete a la lucha por la Supertierra en este shooter cooperativo caótico y frenético.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="helldivers-2" data-game-price="29.99" data-game-title="Helldivers 2"
+                data-game-description="Únete a la lucha por la Supertierra en este shooter cooperativo caótico y frenético. ¡Por la democracia!"
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg">Ver Oferta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="text-gradient mb-4">Más Recomendados</h2>
+      <div class="row g-4">
+        <div class="col-md-4 game-card-column" data-game-category="rpg fantasia accion">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/374320/header.jpg" class="card-img-top" alt="dark-souls-iii">
+            <div class="card-body">
+              <h5 class="card-title">Dark Souls III</h5>
+              <p class="card-text">Vive la experiencia del soulslike de fantasía oscura en un mundo implacable.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="dark-souls-iii" data-game-price="39.99" data-game-title="Dark Souls III"
+                data-game-description="Vive la experiencia del soulslike de fantasía oscura en un mundo implacable."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/374320/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 game-card-column" data-game-category="simulacion granja indie">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg" class="card-img-top" alt="Stardew Valley">
+            <div class="card-body">
+              <h5 class="card-title">Stardew Valley</h5>
+              <p class="card-text">Un encantador simulador de granja en 2D donde puedes cultivar, socializar y explorar.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="stardew-valley" data-game-price="14.99" data-game-title="Stardew Valley"
+                data-game-description="Un encantador simulador de granja en 2D donde puedes cultivar, socializar y explorar."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 game-card-column" data-game-category="shooter ciencia-ficcion tactico">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/header.jpg" class="card-img-top" alt="Titanfall 2">
+            <div class="card-body">
+              <h5 class="card-title">Titanfall 2</h5>
+              <p class="card-text">Shooter de ciencia ficción con mecánicas tácticas y combates ágiles entre titanes.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="titanfall-2" data-game-price="19.99" data-game-title="Titanfall 2"
+                data-game-description="Shooter táctico de ciencia ficción donde manipulas la gravedad a tu favor. Piensa en vertical."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1237970/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="rpg soulslike oscuro">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1627720/header.jpg" class="card-img-top" alt="Lies of P">
+            <div class="card-body">
+              <h5 class="card-title">Lies of P</h5>
+              <p class="card-text">Un 'soulslike' oscuro que reimagina la historia de Pinocho en una era victoriana sangrienta.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="lies-of-p" data-game-price="59.99" data-game-title="Lies of P"
+                data-game-description="Un 'soulslike' oscuro que reimagina la historia de Pinocho en una era victoriana sangrienta."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1627720/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="supervivencia aventura mundo-abierto">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/header.jpg" class="card-img-top" alt="Palworld">
+            <div class="card-body">
+              <h5 class="card-title">Palworld</h5>
+              <p class="card-text">Sobrevive, craftea y lucha junto a misteriosas criaturas llamadas 'Pals' en este mundo abierto.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="palworld" data-game-price="14.99" data-game-title="Palworld"
+                data-game-description="Sobrevive, craftea y lucha junto a misteriosas criaturas llamadas 'Pals' en este mundo abierto."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 game-card-column" data-game-category="aventura exploracion indie">
+          <div class="card h-100">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1332010/header.jpg" class="card-img-top" alt="Stray">
+            <div class="card-body">
+              <h5 class="card-title">Stray</h5>
+              <p class="card-text">Un gato perdido en una ciberciudad decadente habitada por robots. Resuelve el misterio.</p>
+              <a href="#" class="btn btn-outline-light"
+                data-bs-toggle="modal" 
+                data-bs-target="#gameDetailModal"
+                data-game-id="stray" data-game-price="14.99" data-game-title="Stray"
+                data-game-description="Un gato perdido, solo y separado de su familia, debe desentrañar un antiguo misterio para escapar de una ciberciudad."
+                data-game-image="https://cdn.cloudflare.steamstatic.com/steam/apps/1332010/header.jpg">Más información</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="modal fade" id="gameDetailModal" tabindex="-1" aria-labelledby="gameDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="background-color: var(--oxford-dark); border: 1px solid #3A3A3C;">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title text-gradient" id="gameDetailModalLabel">Título del Juego</h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-muted">
+          <div class="row g-4">
+            <div class="col-md-5">
+              <img id="modalGameImage" src="" class="img-fluid rounded" alt="Imagen del juego">
+            </div>
+
+            <div class="col-md-7">
+              <ul class="nav nav-tabs" id="gameInfoTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc-tab-pane" type="button" role="tab" aria-controls="desc-tab-pane" aria-selected="true">Descripción</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews-tab-pane" type="button" role="tab" aria-controls="reviews-tab-pane" aria-selected="false">Reseñas</button>
+                </li>
+              </ul>
+
+              <div class="tab-content pt-3" id="gameInfoTabContent">
+
+                <div class="tab-pane fade show active" id="desc-tab-pane" role="tabpanel" aria-labelledby="desc-tab" tabindex="0">
+                  <p id="modalGameDescription">Aquí va la descripción del juego...</p>
+
+                  <h5 class="text-gradient mt-3">Requisitos</h5>
+                  <ul class="small" style="list-style-type: none; padding-left: 0;">
+                    <li><strong>SO:</strong> Windows 10/11 64-bit</li>
+                    <li><strong>Procesador:</strong> Intel Core i5 / AMD Ryzen 5</li>
+                    <li><strong>Memoria:</strong> 16 GB RAM</li>
+                    <li><strong>Gráficos:</strong> NVIDIA GeForce GTX 1060 6GB</li>
+                  </ul>
+                </div>
+
+                <div class="tab-pane fade" id="reviews-tab-pane" role="tabpanel" aria-labelledby="reviews-tab" tabindex="0">
+                  <div class="mb-3">
+                    <h6 class="text-main">"Una obra maestra" <span class="text-gradient">★★★★★</span></h6>
+                    <p class="small mb-0">Increíbles gráficos y una historia que te atrapa. 10/10.</p>
+                    <small class="text-muted">- Usuario: 'GamerAlex'</small>
+                  </div>
+                  <hr style="border-color: #3A3A3C;">
+                  <div class="mb-3">
+                    <h6 class="text-main">"Muy bueno, pero difícil" <span class="text-gradient">★★★★☆</span></h6>
+                    <p class="small mb-0">Me encantó el desafío. El estilo visual es impecable.</p>
+                    <small class="text-muted">- Usuario: 'NightRunner_88'</small>
+                  </div>
+                  <hr style="border-color: #3A3A3C;">
+                  <div class="mb-3">
+                    <h6 class="text-main">"Horas de diversión" <span class="text-gradient">★★★★★</span></h6>
+                    <p class="small mb-0">Lo compré ayer y ya llevo 10 horas. No puedo parar.</p>
+                    <small class="text-muted">- Usuario: 'EvaK'</small>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top-0">
+          <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cerrar</button>
+
+          <button type="button" class="btn btn-outline-primary" id="modal-add-to-wishlist-btn" title="Añadir a Lista de Deseos">
+              <i class="bi bi-heart-fill"></i>
+          </button>
+
+          <button type="button" class="btn btn-primary" id="modal-add-to-cart-btn">
+            Añadir al Carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title text-gradient" id="cartOffcanvasLabel">Tu Carrito</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cart-items-container">
+        <p class="text-muted">Tu carrito está vacío.</p>
+      </div>
+    </div>
+    <div class="offcanvas-footer p-3">
+      <h4 class="text-gradient d-flex justify-content-between">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </h4>
+      <button class="btn btn-primary w-100 rounded-pill mt-2" id="checkout-button" disabled>Proceder al Pago</button>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas" aria-labelledby="wishlistOffcanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title text-gradient" id="wishlistOffcanvasLabel">Tu Lista de Deseos</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="wishlist-items-container">
+        <p class="text-muted">No tienes juegos en tu lista de deseos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--oxford-dark); border: 1px solid #3A3A3C;">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title text-gradient" id="loginModalLabel">Bienvenido a Nebula</h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Ingresa tu nombre de usuario para continuar.</p>
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="usernameInput" class="form-label text-main">Nombre de Usuario</label>
+              <input type="text" class="form-control" id="usernameInput" placeholder="TuNombre" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 rounded-pill">Entrar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-oscuro py-3 text-center">
+    <p class="mb-0">&copy; 2025 Nebula Games · Todos los derechos reservados</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
