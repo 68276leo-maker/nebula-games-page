@@ -396,3 +396,11 @@ main {
   border-bottom: 2px solid var(--accent); /* Línea azul inferior */
   font-weight: 600;
 }
+
+/* ===============================================
+   ESTILOS PARA EL MAPA EMBEBIDO
+   =============================================== */
+iframe {
+  /* Filtro para que el mapa combine con el tema oscuro */
+  filter: invert(90%) grayscale(70%);
+}
